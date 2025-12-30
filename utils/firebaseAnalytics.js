@@ -1,3 +1,5 @@
+import analytics from '@react-native-firebase/analytics';
+
 const events = {
   button_clicked: 'button_clicked',
   link_clicked: 'link_clicked',
@@ -11,13 +13,16 @@ const events = {
   email_clicked: 'email_clicked',
 };
 const sendAnalytics = async (event, event_detail) => {
-  if (event) {
-    console.log('analytics event', event, event_detail);
-  }
+  console.log('logEvent', event, event_detail);
+  await analytics().logEvent(event, {event_detail});
 };
 const sendScreenView = async screen_name => {
   if (screen_name) {
-    console.log('screen view', screen_name);
+    console.log('visited - ' + screen_name);
+    await analytics().logScreenView({
+      screen_name: screen_name,
+      screen_class: screen_name,
+    });
   }
 };
 
